@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Weather by Coordinates</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="container">
+        <div class="glass-card">
+            <div class="header">
+                <h1>Open-Meteo Direct</h1>
+                <p>Enter Exact Coordinates</p>
+            </div>
+
+            <div class="search-section" style="flex-direction: column; gap: 15px;">
+                <input type="number" id="latInput" placeholder="Latitude (e.g. 31.52)" step="any">
+                <input type="number" id="lonInput" placeholder="Longitude (e.g. 74.35)" step="any">
+
+                <button onclick="searchWeather()">
+                    Get Weather
+                </button>
+            </div>
+
+            <p id="statusMsg" class="status hidden">Fetching data...</p>
+        </div>
+    </div>
+
+    <script src="/static/script.js?v=2"></script>
+</body>
+
+</html>

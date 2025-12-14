@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <div class="dashboard-container">
+
+        <a href="/" class="back-btn">← Check Another Location</a>
+
+        <div class="glass-card main-weather">
+
+            <h2 style="font-size: 2rem; margin-bottom: 5px;">{{ data.city }}</h2>
+
+            <div class="temp-display">
+                <span class="temp-value">{{ data.current_weather.temperature }}</span>
+                <span class="unit">°C</span>
+            </div>
+
+            <p class="condition">Wind: {{ data.current_weather.windspeed }} km/h</p>
+        </div>
+
+        <div class="details-grid">
+            <div class="glass-card detail-box">
+                <p class="label">Humidity</p>
+                <p class="value">{{ data.current_weather.humidity }}%</p>
+            </div>
+            <div class="glass-card detail-box">
+                <p class="label">UV Index</p>
+                <p class="value">{{ data.current_weather.uv_index }}</p>
+            </div>
+            <div class="glass-card detail-box">
+                <p class="label">Cloud Cover</p>
+                <p class="value">{{ data.current_weather.cloudcover }}%</p>
+            </div>
+            <div class="glass-card detail-box">
+                <p class="label">Precipitation</p>
+                <p class="value">{{ data.current_weather.precipitation }} mm</p>
+            </div>
+        </div>
+
+        <h3 class="section-title">7-Day Forecast</h3>
+        <div class="forecast-container">
+            {% for i in range(7) %}
+            <div class="glass-card forecast-card">
+                <p class="date">{{ data.forecast.daily.time[i] }}</p>
+                <div class="forecast-temps">
+                    <span class="high">{{ data.forecast.daily.temperature_max[i] }}°</span>
+                    <span class="low">/ {{ data.forecast.daily.temperature_min[i] }}°</span>
+                </div>
+                <p class="uv-small">UV: {{ data.forecast.daily.uv_index_max[i] }}</p>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+</body>
+
+</html>
